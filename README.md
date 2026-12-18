@@ -1,73 +1,45 @@
-# Smart Process Manager (32-bit Fedora compatible)
+# Smart Process Manager (SPM)
 
-A lightweight C-based Operating Systems Lab project for Linux/Fedora. The interface is a simple interactive terminal menu, so it does not require GTK or a desktop GUI toolkit.
-
-## Architecture and compatibility
-
-- Designed to compile on 32-bit x86 Linux (`i686`) and also works on 64-bit x86_64 Linux.
-- Uses standard C library functions and Linux `/proc` and process APIs.
-- No GTK, Qt, Python, database, or external runtime dependency.
-- The source is architecture-neutral C; GCC generates a native 32-bit executable when built with a 32-bit GCC toolchain on i686 Fedora.
+A lightweight, terminal-based Operating Systems Lab project written in C.
+Designed to compile on older Linux systems, including 32-bit Fedora/i686,
+using only GCC and Make. It does not require GTK or other third-party libraries.
 
 ## Features
+- Display system load averages from `/proc/loadavg`
+- Display RAM information from `/proc/meminfo`
+- List process IDs and process names from `/proc`
+- Send SIGTERM to a process by PID
+- Change a process nice value (-20 to 19; permissions apply)
+- Record actions in `spm_activity.log`
 
-1. System dashboard: Linux load averages and RAM usage.
-2. Process list: PID, UID, nice value, and process name.
-3. Process termination: sends SIGTERM after checking protected PIDs.
-4. Priority management: changes nice value from -20 to 19, subject to permissions.
-5. Activity log: records successful process-management actions in `activity.log`.
-
-## Requirements
-
-- Fedora Linux i686 (32-bit) or x86_64 (64-bit)
-- GCC
-- GNU Make
-
-## Install build tools on Fedora
-
-```bash
-sudo dnf install gcc make git -y
-```
-
-If your Fedora release is end-of-life and its package repositories no longer work, package installation may fail. That is a Fedora repository/support issue, not a project dependency.
-
-## Clone from GitHub
-
-```bash
-git clone https://github.com/codewithtafseer/SmartProcessManager.git
-cd SmartProcessManager
-```
-
-## Build and run
-
+## Build
 ```bash
 make
+```
+
+## Run
+```bash
 ./spm
 ```
+For process priority changes or terminating protected processes, use appropriate
+permissions. Use `sudo ./spm` only when required and only on processes you intend
+to manage.
 
-Or build and run with:
-
-```bash
-make run
-```
-
-Clean the generated executable:
-
+## Clean
 ```bash
 make clean
 ```
 
-## Important notes
+## Compatibility
+The source uses standard C/POSIX interfaces and Linux `/proc`. Compile on the
+target Fedora machine to produce a native executable for its architecture.
+On 32-bit Fedora, GCC will produce a 32-bit executable.
 
-- Build the program on the target 32-bit Fedora machine to produce a native i686 executable. Do not upload a precompiled binary; GitHub should contain the source code and Makefile.
-- Do not run the program with `sudo` for normal monitoring.
-- Linux may deny terminating or reprioritizing processes owned by another user. This is expected permission behaviour.
-- Process termination sends SIGTERM; it does not force-kill a process.
-- CPU information is presented as load averages, not a percentage-based CPU meter.
-- This is an educational Operating Systems Lab project, not a production process supervisor.
-
-## Team
-
-- Tafseer Abbas — 72369
-- M. Mahin Noor — 72458
-- Zunaira Aftab — roll number to be added
+## Project layout
+```text
+SmartProcessManager/
+├── Makefile
+├── README.md
+└── src/
+    └── main.c
+```

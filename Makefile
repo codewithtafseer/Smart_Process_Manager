@@ -1,16 +1,17 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c99 -O2
+CFLAGS = -Wall -Wextra -O2 -std=c99
 TARGET = spm
-
-.PHONY: all clean run
+SOURCE = src/main.c
 
 all: $(TARGET)
 
-$(TARGET): src/main.c
-	$(CC) $(CFLAGS) -o $(TARGET) src/main.c
+$(TARGET): $(SOURCE)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SOURCE)
+
+clean:
+	rm -f $(TARGET)
 
 run: $(TARGET)
 	./$(TARGET)
 
-clean:
-	rm -f $(TARGET)
+.PHONY: all clean run
